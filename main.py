@@ -7,7 +7,7 @@ def solve(c):
  w={x.lower()for x in W(g)if len(x)>2}
  r=[]
  for l in h:
-  if l[:6]=='user: 'and any(len(x)>2and x.lower()in w for x in W(l[6:])):
+  if l[:6]=='user: 'and any(len(x)>2 and x.lower()in w for x in W(l[6:])):
    for y in N(l[6:]):
     if y not in r:r.append(y)
  a,b=M[m].split()
@@ -15,5 +15,6 @@ def solve(c):
  p=[l[11:]for l in h if l[:11]=='companion: ']
  while p and[x.lower()for x in W(t)]==[x.lower()for x in W(p[-1])]:t+=' again'
  return{'reply':t,'remember':N(g)}
-p='/input/'+os.listdir('/input')[0]
-json.dump(solve(json.load(open(p))),open('/output/'+p[7:-3]+'.out','w'))
+I=os.getenv('MAKEFUN_INPUT_DIR','/input');O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+p=I+'/'+os.listdir(I)[0]
+json.dump(solve(json.load(open(p))),open(O+'/'+p[len(I)+1:-3]+'.out','w'))
