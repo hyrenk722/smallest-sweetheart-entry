@@ -11,8 +11,7 @@ for l in h:
  if l[:6]=='user: 'and any(len(x)>2 and x.lower()in w for x in W(l[6:])):
   for y in N(l[6:]):
    if y not in r:r.append(y)
-a,b=M[m].split()
-t=n+', '+a+' '+b+''.join(' '+y for y in r)
+t=n+', '+M[m]+''.join(' '+y for y in r)
 p=[l[11:]for l in h if l[:11]=='companion: ']
 while p and[x.lower()for x in W(t)]==[x.lower()for x in W(p[-1])]:t+=' again'
 json.dump({'reply':t,'remember':N(g)},open(O+'/'+f[:-3]+'.out','w'))
