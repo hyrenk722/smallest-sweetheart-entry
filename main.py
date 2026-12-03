@@ -1,16 +1,15 @@
 import json,os,re
 M={'happy':'yay glad','sad':'hug sorry','tired':'nap rest','anxious':'calm safe','angry':'vent rant','excited':'hype eager','lonely':'alone visit','bored':'game quest'}
 W=lambda s:re.findall(r'\w+',s)
-N=lambda s:[w for w in W(s)if w!='I'and w[0].isupper()]
+N=lambda s:[w for w in W(s)if w[0].isupper()]
 I=os.getenv('MAKEFUN_INPUT_DIR')or'/input';O=os.getenv('MAKEFUN_OUTPUT_DIR')or'/output'
 f=os.listdir(I)[0]
 n,m,h,g=json.load(open(I+'/'+f)).values()
 w={x.lower()for x in W(g)if len(x)>2}
 r=[]
 for l in h:
- if l[:6]=='user: 'and any(len(x)>2 and x.lower()in w for x in W(l[6:])):
-  for y in N(l[6:]):
-   if y not in r:r.append(y)
+ if l[:6]=='user: 'and any(len(x)>2 and x.lower()in w for x in W(l[6:])):r+=N(l[6:])
+r=list(dict.fromkeys(r))
 t=n+', '+M[m]+''.join(' '+y for y in r)
 p=[l[11:]for l in h if l[:11]=='companion: ']
 while p and[x.lower()for x in W(t)]==[x.lower()for x in W(p[-1])]:t+=' again'
